@@ -19,6 +19,11 @@
     rdfs:label "Ansible Organization" ;
     rdfs:comment "A top-level tenant that owns inventories, projects, teams and templates (ansible_tower_organizations)." .
 
+:Host a owl:Class ;
+    rdfs:subClassOf core:Machine ;
+    rdfs:label "Host" ;
+    rdfs:comment "A managed host of an Ansible Tower inventory, a machine." .
+
 :Inventory a owl:Class ;
     rdfs:label "Inventory" ;
     rdfs:comment "A collection of managed hosts and groups a job runs against (ansible_tower_inventory)." .
@@ -62,7 +67,7 @@
 :inGroup a owl:ObjectProperty ;
     rdfs:label "in group" ;
     rdfs:comment "Links a Host to an Inventory Group it is a member of." ;
-    rdfs:domain infra:Host ;
+    rdfs:domain :Host ;
     rdfs:range :InventoryGroup .
 
 :usesProject a owl:ObjectProperty ;

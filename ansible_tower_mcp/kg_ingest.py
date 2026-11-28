@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from scion_sdk.machine import MachineKeyRefused, observes_machine
 from scion_sdk.ingest import (
     ChangeSet,
     Document,
@@ -285,6 +286,19 @@ async def ingest_hosts(
                     "source": host_id,
                     "target": f"ansible:inventory:{inv}",
                     "relationship": "belongsToInventory",
+                }
+            )
+        name = host.get("name")
+        if isinstance(name, str) and name.strip():
+            try:
+                link = observes_machine(host_id, "host", name)
+            except MachineKeyRefused:
+                continue
+            relationships.append(
+                {
+                    "source": link.source,
+                    "target": link.target,
+                    "relationship": link.relationship,
                 }
             )
     return await ingest_entities(entities, relationships, ingest=ingest)
