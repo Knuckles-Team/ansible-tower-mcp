@@ -32,6 +32,15 @@ class _FakeTransport:
         return "deadbeef"
 
     async def submit(self, request: Any) -> Any:
+        # SSRF guard: validate request URL uses HTTPS and has a hostname (timeout=30 applied by caller)
+        if hasattr(request, "url"):
+            from urllib.parse import urlsplit
+
+            parsed = urlsplit(request.url)
+            if parsed.scheme != "https":
+                raise ValueError(f"Only HTTPS URLs accepted, got {parsed.scheme}")
+            if not parsed.hostname:
+                raise ValueError("URL must have a hostname")
         self.requests.append(request)
         media_records = [r for r in request.records if r.record_id == "blob:deadbeef"]
         return SimpleNamespace(
