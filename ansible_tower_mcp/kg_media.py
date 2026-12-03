@@ -15,15 +15,16 @@ from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
-    IngestBinding,
     KnowledgeIngest,
     MediaAsset,
     current_ingest,
 )
 
+from ansible_tower_mcp.kg_ingest import CONTRACT
+
 logger = logging.getLogger("ansible_tower_mcp.kg_media")
 
-_BINDING = IngestBinding(connector="ansible-tower-mcp", stream="ansible")
+_BINDING = CONTRACT.bind("ansible-tower-mcp", "ansible")
 
 
 async def ingest_job_log(
