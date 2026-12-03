@@ -25,6 +25,7 @@ from scion_sdk.ingest import (
     Relationship,
     current_ingest,
 )
+from scion_sdk.machine import MachineKeyRefused, observes_machine
 
 #: The local declaration the engine must have accepted: the connector's mappings.
 _DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
@@ -288,6 +289,20 @@ async def ingest_hosts(
                 }
             )
         )
+        name = host.get("name")
+        if name:
+            try:
+                observed = observes_machine(host_id, "host", name)
+            except MachineKeyRefused:
+                pass
+            else:
+                relationships.append(
+                    {
+                        "source": observed.source,
+                        "target": observed.target,
+                        "relationship": observed.relationship,
+                    }
+                )
         inv = host.get("inventory")
         if inv is not None:
             relationships.append(

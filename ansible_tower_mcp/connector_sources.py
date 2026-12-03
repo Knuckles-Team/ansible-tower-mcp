@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 from scion_sdk.ingest.live_declaration import source_meta
+from scion_sdk.machine import OBSERVES_RELATION
 
 CONNECTOR: str = "ansible-tower-mcp"
 
@@ -109,7 +110,7 @@ SCHEMA_MAPPINGS: dict[str, Any] = {
             "scmType": "xsd:string",
             "scmUrl": "xsd:string",
         },
-        "ontology_class": "Server",
+        "ontology_class": "Machine",
     },
     "Inventory": {
         "fields": {
@@ -217,7 +218,7 @@ SCHEMA_MAPPINGS: dict[str, Any] = {
     },
 }
 
-RESOURCES: tuple[dict[str, str], ...] = (
+RESOURCES: tuple[dict[str, Any], ...] = (
     {
         "id_prefix": "adhoccommand",
         "label": "Ad Hoc Command",
@@ -242,6 +243,7 @@ RESOURCES: tuple[dict[str, str], ...] = (
         "id_prefix": "host",
         "label": "Host",
         "name": "Host",
+        "relations": [OBSERVES_RELATION],
     },
     {
         "id_prefix": "inventory",

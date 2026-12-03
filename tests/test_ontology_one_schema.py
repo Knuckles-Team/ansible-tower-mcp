@@ -14,7 +14,9 @@ pytestmark = pytest.mark.spec("CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R001")
 ONTOLOGY_DIR = Path(__file__).resolve().parent.parent / "ansible_tower_mcp" / "ontology"
 CONNECTOR_NS = "/ontology/connector/"
 # Terms the core ontology already declares; the pack references them and never redeclares them.
-CORE_OWNED = ["Credential", "Host", "Job", "Schedule", "Team", "jobStatus"]
+# ``Host`` is not listed: the pack's own Host class rolls up to core:Machine
+# (CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R003.1); the core host class is infra:Host.
+CORE_OWNED = ["Credential", "Job", "Schedule", "Team", "jobStatus"]
 _KINDS = (
     RDFS.Class,
     OWL.Class,

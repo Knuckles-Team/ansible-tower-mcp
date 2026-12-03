@@ -148,7 +148,7 @@ async def test_ingest_inventories_and_hosts(ingest):
         [{"id": 22, "name": "web01", "inventory": 4, "enabled": True}],
         ingest=service2,
     )
-    assert hosts == {"nodes": 1, "edges": 1}
+    assert hosts == {"nodes": 1, "edges": 2}
 
 
 @pytest.mark.asyncio

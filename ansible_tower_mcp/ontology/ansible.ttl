@@ -6,7 +6,6 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix infra: <https://knuckles-team.github.io/ontology/infrastructure#> .
 
 # Ansible Tower / AWX automation ontology — organizations, inventories, hosts,
 # projects, job templates, and their job executions. All classes and properties live
@@ -22,6 +21,11 @@
 :Inventory a owl:Class ;
     rdfs:label "Inventory" ;
     rdfs:comment "A collection of managed hosts and groups a job runs against (ansible_tower_inventory)." .
+
+:Host a owl:Class ;
+    rdfs:subClassOf core:Machine ;
+    rdfs:label "Host" ;
+    rdfs:comment "A managed host of an Inventory that jobs run against (ansible_tower_hosts); it rolls up to the core machine class." .
 
 :InventoryGroup a owl:Class ;
     rdfs:label "Inventory Group" ;
@@ -62,7 +66,7 @@
 :inGroup a owl:ObjectProperty ;
     rdfs:label "in group" ;
     rdfs:comment "Links a Host to an Inventory Group it is a member of." ;
-    rdfs:domain infra:Host ;
+    rdfs:domain :Host ;
     rdfs:range :InventoryGroup .
 
 :usesProject a owl:ObjectProperty ;
