@@ -1,5 +1,7 @@
 # CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.infra.ansible-tower-mcp — ansible-tower-mcp
+
 Owner: ansible-tower-mcp. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories
