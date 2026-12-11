@@ -517,8 +517,8 @@ def test_mcp_server_tools_all_actions():
         assert names == {"ansible_ingest_resources", "ansible_ingest_job_log"}
         for tool in tool_objs:
             # No hand-written tool routes an action argument.
-            assert "action" not in inspect.signature(tool.fn).parameters  # type: ignore
-            err_res = await tool.fn(  # type: ignore
+            assert "action" not in inspect.signature(tool.fn).parameters
+            err_res = await tool.fn(
                 params_json="invalid json string {",
                 **(
                     {"resource_type": "jobs"}
