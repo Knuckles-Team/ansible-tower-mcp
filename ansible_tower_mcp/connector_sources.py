@@ -56,6 +56,30 @@ SOURCES: tuple[Any, ...] = (
         text_field="status",
         title_field="name",
     ),
+    source_meta(
+        tool="ansible_tower_list_hosts",
+        source_id="ansible-hosts",
+        record_type="Host",
+        id_field="id",
+        ontology_class="Machine",
+        fields={"enabled": "xsd:boolean"},
+        preset={
+            "doc_type": "ansible_host",
+            "params_style": "args",
+        },
+        records_path="",
+        server="ansible-tower-mcp",
+        text_field="description",
+        title_field="name",
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "name",
+                "contract": "workload-inventory-link",
+                "role": "peer",
+            }
+        ],
+    ),
 )
 
 SCHEMA_MAPPINGS: dict[str, Any] = {

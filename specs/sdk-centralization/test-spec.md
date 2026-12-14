@@ -15,7 +15,7 @@ Governing specification: [spec.md](spec.md).
 
 ## Row test entries
 
-- `CONN-ANSIBLE-TOWER-MCP-SDK-CENTRALIZATION-R004`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.0, reads uv.lock for a resolved scion-sdk of 0.17 or newer, and imports the SDK RefusalError the served refusals ride on.
+- `CONN-ANSIBLE-TOWER-MCP-SDK-CENTRALIZATION-R004`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.1,<0.18, reads uv.lock for a resolved scion-sdk of 0.17 or newer, and imports the SDK RefusalError the served refusals ride on.
 
 ## Failure modes
 

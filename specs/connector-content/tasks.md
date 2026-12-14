@@ -11,3 +11,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T005 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R003.2 Wiring.
 - [ ] T006 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R003.3 Hot-path proof: the pack roll-up reaches the core.
 - [ ] T007 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R004 Give each source its own field map and bind the test.
+- [ ] T008 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R005 Declare the host source and its peer edge of the workload-inventory link and bind the tests.
