@@ -17,8 +17,13 @@ SOURCES: tuple[Any, ...] = (
     source_meta(
         tool="ansible_tower_list_job_templates",
         source_id="ansible-job-templates",
-        record_type="Job",
+        record_type="JobTemplate",
         id_field="id",
+        ontology_class="Action",
+        fields={
+            "jobType": "xsd:string",
+            "playbook": "xsd:string",
+        },
         cursor_field="modified",
         preset={
             "doc_type": "ansible_job_template",
@@ -34,6 +39,13 @@ SOURCES: tuple[Any, ...] = (
         source_id="ansible-jobs",
         record_type="Job",
         id_field="id",
+        ontology_class="Action",
+        fields={
+            "elapsed": "xsd:decimal",
+            "finished": "xsd:dateTime",
+            "jobStatus": "xsd:string",
+            "playbook": "xsd:string",
+        },
         cursor_field="finished",
         preset={
             "doc_type": "ansible_job",

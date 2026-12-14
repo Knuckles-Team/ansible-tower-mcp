@@ -70,3 +70,28 @@ The connector must use the shared SDK for HTTP transport, retries, and paginatio
 |---|---|---|---|---|
 | FR-001 | `CONN-ANSIBLE-TOWER-MCP-SDK-CENTRALIZATION-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-ANSIBLE-TOWER-MCP-SDK-CENTRALIZATION-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+
+## Cross-connector use cases
+
+The Ansible Tower classes join with the classes other fleet connectors serve through the machine key that the host ingestion already emits. Each competency question joins them with the classes of at least two other fleet connectors.
+
+### CQ-1 Which Ansible inventory hosts are the same machine that systems-manager reports hardware for and container-manager-mcp schedules containers on?
+
+- Join keys: machine key of kind host from the inventory host name; the host name that systems-manager and container-manager-mcp report
+- OWL: Host observes core:Machine; the machine key node is shared by every connector that names the same host
+- SHACL: every host carries one observes relationship for a usable host name
+- UQL: SELECT ?h ?m WHERE { ?h a :Host ; core:observes ?m }
+
+### CQ-2 Which hosts of an Ansible inventory are also reached over SSH by tunnel-manager and controlled by fan-manager?
+
+- Join keys: machine key of kind host from the inventory host name, the SSH alias of tunnel-manager and the managed host name of fan-manager
+- OWL: Host belongsToInventory Inventory; Host observes core:Machine
+- SHACL: a host belongs to the one inventory that lists it
+- UQL: SELECT ?i ?h WHERE { ?h a :Host ; :belongsToInventory ?i }
+
+### CQ-3 Which Ansible jobs launched from a template ran against an inventory whose hosts systems-manager and tunnel-manager also know?
+
+- Join keys: inventory id from the job record; machine key of kind host from the inventory host names
+- OWL: Job launchedFrom JobTemplate; Job usesInventory Inventory; Host belongsToInventory Inventory
+- SHACL: every job names the template it was launched from and the inventory it used
+- UQL: SELECT ?j ?i WHERE { ?j a :Job ; :usesInventory ?i }
