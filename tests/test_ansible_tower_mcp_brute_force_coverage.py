@@ -193,7 +193,10 @@ def test_mcp_server_coverage(mock_session):
             # Setup mock API methods
             # We want tools to succeed or at least not crash
 
-            mcp_data = get_mcp_instance()
+            with patch(
+                "sys.argv", ["connector", "--transport", "stdio", "--auth-type", "none"]
+            ):
+                mcp_data = get_mcp_instance()
             mcp = mcp_data[0] if isinstance(mcp_data, tuple) else mcp_data
 
             loop = asyncio.new_event_loop()

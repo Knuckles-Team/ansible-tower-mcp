@@ -149,7 +149,10 @@ def test_mcp_server_coverage(mock_session):
             "os.environ",
             {"ANSIBLE_TOWER_URL": "http://test.com", "ANSIBLE_TOWER_TOKEN": "mock"},
         ):
-            mcp_data = get_mcp_instance()
+            with patch(
+                "sys.argv", ["connector", "--transport", "stdio", "--auth-type", "none"]
+            ):
+                mcp_data = get_mcp_instance()
             mcp = mcp_data[0] if isinstance(mcp_data, tuple) else mcp_data
 
             async def run_tools():

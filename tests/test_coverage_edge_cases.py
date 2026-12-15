@@ -553,7 +553,10 @@ def test_mcp_server_tools_all_actions():
             "SYSTEMTOOL": "True",
         },
     ):
-        mcp_srv, args, mws = get_mcp_instance()
+        with patch(
+            "sys.argv", ["connector", "--transport", "stdio", "--auth-type", "none"]
+        ):
+            mcp_srv, args, mws = get_mcp_instance()
         assert mcp_srv is not None
 
         # Call the health check route dynamically to cover line 633 of mcp_server.py
