@@ -78,3 +78,5 @@ The Ansible Tower classes join with the classes other fleet connectors serve thr
 - OWL: Job launchedFrom JobTemplate; Job usesInventory Inventory; Host belongsToInventory Inventory
 - SHACL: every job names the template it was launched from and the inventory it used
 - UQL: SELECT ?j ?i WHERE { ?j a :Job ; :usesInventory ?i }
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R007; it resolves against pipelines' main when its hosting PR merges).
