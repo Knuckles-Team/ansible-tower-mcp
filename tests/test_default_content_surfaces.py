@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import importlib
+from importlib import metadata
 from importlib.metadata import version
 from pathlib import Path
 
@@ -91,7 +92,7 @@ def test_sdk_floor_supports_content_identity_and_current_pack_protocol() -> None
             Version(s.version) for s in requirement.specifier if s.operator == ">="
         )
         assert floor >= Version("0.9.0")
-        assert requirement.specifier.contains("0.17.1")
+        assert requirement.specifier.contains(metadata.version("scion-sdk"))
         assert not requirement.specifier.contains("0.5.9")
 
 
