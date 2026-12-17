@@ -16,3 +16,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T010 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R007 Inventory steward agent: keep Tower inventories, hosts and groups accurate.
 - [ ] T011 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R008 Operator agent: run and administer Ansible Tower end to end.
 - [ ] T012 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R009 Platform administrator agent: administer projects, schedules, templates, credentials and access.
+- [ ] T013 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R010 Every hand-written tool states its effect: read, write or destructive.
