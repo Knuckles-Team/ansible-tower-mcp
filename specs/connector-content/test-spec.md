@@ -6,6 +6,10 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py`, `tests/test_ontology_one_schema.py` | The listings include the packaged skills, ontology and prompts. |
 | T-002 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R001` | `tests/test_semantic_core_mappings.py`, `tests/test_ontology_one_schema.py` | The approved connector classes reach their shared core parents and every ontology/shape resource is served with exact packaged bytes. |
+| T-003 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `ansible-tower-mcp-automation-runner` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `ansible-tower-mcp-inventory-steward` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `ansible-tower-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `ansible-tower-mcp-platform-administrator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Rows awaiting bound tests
 - `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R002`: planned proof `tests/test_access_contracts.py::test_competency_contracts_certified`. Expected: Ontology certification passes and tests/recordings/job_run.json validates against the job_run contract keyed on id.. Refusal: A contract column not in the ontology, or a recording lacking id, fails..

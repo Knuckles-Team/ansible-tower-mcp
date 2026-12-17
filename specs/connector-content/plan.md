@@ -68,6 +68,10 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 
 1. `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R001`: the `ansible-tower-mcp` console script (`ansible_tower_mcp.mcp.mcp_server:mcp_server`, line 107) -> `get_mcp_instance` (`ansible_tower_mcp/mcp/mcp_server.py` line 72) -> `create_mcp_server(content=ConnectorContent.for_package("ansible_tower_mcp", ...))`; the entry point `ansible_tower_mcp:connector` is `ansible_tower_mcp/__init__.py` line 107.
 2. `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R002`: arbora `fleet.call` -> tool `ansible_tower_jobs` (`ansible_tower_mcp/mcp/tools.py::register_jobs_tools`, line 225) with actions `list_jobs` and `get_job` -> `ansible_tower_mcp/api/api_client_jobs.py::list_jobs` and `get_job`; `ontology/access_contracts.ttl` does not exist yet.
+3. `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `ansible_tower_mcp/prompts/ansible-tower-mcp-automation-runner.json` served by the SDK from the package.
+4. `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `ansible_tower_mcp/prompts/ansible-tower-mcp-inventory-steward.json` served by the SDK from the package.
+5. `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `ansible_tower_mcp/prompts/ansible-tower-mcp-operator.json` served by the SDK from the package.
+6. `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `ansible_tower_mcp/prompts/ansible-tower-mcp-platform-administrator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

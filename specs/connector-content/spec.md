@@ -36,11 +36,19 @@ The `ansible-tower-mcp` server serves its packaged skills, prompts and ontology 
 
 - **FR-001**: Default content. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Declare access contracts for the competency reads of ansible-tower-mcp. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Automation runner agent: launch a Tower run and report how it ended. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R006`.
+- **FR-004**: Inventory steward agent: keep Tower inventories, hosts and groups accurate. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-005**: Operator agent: run and administer Ansible Tower end to end. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R008`.
+- **FR-006**: Platform administrator agent: administer projects, schedules, templates, credentials and access. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R009`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R001`.
 - **SC-002**: Declare access contracts for the competency reads of ansible-tower-mcp. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `ansible-tower-mcp-automation-runner` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R006`.
+- **SC-004**: The prompt `ansible-tower-mcp-inventory-steward` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-005**: The prompt `ansible-tower-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R008`.
+- **SC-006**: The prompt `ansible-tower-mcp-platform-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R009`.
 
 ## Assumptions
 
@@ -53,6 +61,10 @@ The `ansible-tower-mcp` server serves its packaged skills, prompts and ontology 
 |---|---|---|---|---|
 | FR-001 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
