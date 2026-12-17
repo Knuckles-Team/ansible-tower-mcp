@@ -93,3 +93,17 @@ ansible-tower-agent --host 0.0.0.0 --port 9012 --mcp-url http://localhost:8000/m
 Both scripts accept `--help` to list every flag. The agent server reads
 `PROVIDER` / `MODEL_ID` (and the provider's API key) to select its language
 model; see [Deployment](deployment.md#run-the-agent-server).
+
+## Choosing which tools are exposed
+
+The set of tools a client sees can be narrowed at runtime so the model's context
+is not filled with tools it does not need. The shared SDK reads the same
+allow and deny lists from several places:
+
+- Command-line flags: `--tools` / `--toolsets` and `--disabled-tools` / `--disabled-toolsets`.
+- Environment variables: `MCP_ENABLED_TOOLS`, `MCP_DISABLED_TOOLS`, `MCP_ENABLED_TAGS`, `MCP_DISABLED_TAGS` (comma-separated).
+- HTTP request headers: `x-mcp-enabled-tools`, `x-mcp-disabled-tools`, `x-mcp-enabled-tags`, `x-mcp-disabled-tags`.
+- HTTP query parameters on the connection URL: `?tools=tool1,tool2` and `?tags=tag1`.
+
+Per-domain `*TOOL` switches (for example `JOBSTOOL=false`) remove a whole tool
+domain; the full list is in `.env.example`.

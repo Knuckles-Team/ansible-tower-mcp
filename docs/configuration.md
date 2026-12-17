@@ -1,8 +1,8 @@
 # Configuration, trust, and privacy
 
 This page is the operator contract for `ansible-tower-mcp`. Package-specific endpoint,
-authentication, tool-toggle, and model settings remain documented in the
-repository README and the installed command's `--help` output. Runtime values
+authentication, tool-toggle, and model settings are documented below, in
+`.env.example`, and in the installed command's `--help` output. Runtime values
 must be injected by the launcher; they do not belong in source, packaged skill
 content, traces, or generated reports.
 
@@ -19,6 +19,21 @@ Treat those artifacts as a unit during release and deployment. Do not enable a
 skill whose certification or tool-schema fingerprint does not match the
 installed package. Use the compact/intent-oriented tool surface for delegated
 agents; expose verbose per-operation tools only for compatibility or debugging.
+
+## Authentication
+
+The client is built per call by `ansible_tower_mcp/auth.py`, which tries the
+modes in priority order and uses the first that applies.
+
+| Priority | Mode | Settings | Notes |
+|---|---|---|---|
+| 1 | OIDC delegation (RFC 8693 token exchange) | `ENABLE_DELEGATION`, `OIDC_TOKEN_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET_REF`, `AUDIENCE`, `DELEGATED_SCOPES` | Exchanges the verified caller's identity-provider token for a controller token. `DELEGATED_SCOPES` defaults to `api`. If the exchange fails, the server logs a warning and falls back to the next configured mode. |
+| 2 | OAuth client credentials | `ANSIBLE_CLIENT_ID`, `ANSIBLE_CLIENT_SECRET` | Used when both are set. |
+| 3 | Username and password | `ANSIBLE_USERNAME`, `ANSIBLE_PASSWORD` | Token-based session login; the fallback. |
+
+`ANSIBLE_BASE_URL` is the controller address in every mode, and
+`ANSIBLE_TOWER_TLS_PROFILE` optionally selects a named TLS profile (verification
+stays on).
 
 ## Runtime values and secrets
 
