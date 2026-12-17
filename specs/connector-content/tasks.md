@@ -17,3 +17,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T011 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R008 Operator agent: run and administer Ansible Tower end to end.
 - [ ] T012 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R009 Platform administrator agent: administer projects, schedules, templates, credentials and access.
 - [ ] T013 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R010 The connector declares what it provides to the core.
+- [ ] T014 [US1] CONN-ANSIBLE-TOWER-MCP-CONNECTOR-CONTENT-R011 Every hand-written tool states its effect: read, write or destructive.
