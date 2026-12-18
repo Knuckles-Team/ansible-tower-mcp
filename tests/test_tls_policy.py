@@ -21,8 +21,8 @@ def test_tls_profile_is_strict_and_no_boolean_toggle_is_packaged() -> None:
 
 def test_documented_tls_default_is_not_a_bypass() -> None:
     documents = (
-        ROOT / "README.md",
         ROOT / "docs" / "deployment.md",
+        ROOT / "docs" / "configuration.md",
         ROOT
         / "ansible_tower_mcp"
         / "skills"

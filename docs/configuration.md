@@ -32,8 +32,8 @@ modes in priority order and uses the first that applies.
 | 3 | Username and password | `ANSIBLE_USERNAME`, `ANSIBLE_PASSWORD` | Token-based session login; the fallback. |
 
 `ANSIBLE_BASE_URL` is the controller address in every mode, and
-`ANSIBLE_TOWER_TLS_PROFILE` optionally selects a named TLS profile (verification
-stays on).
+`ANSIBLE_TOWER_TLS_PROFILE` optionally selects a named TLS profile; certificate
+verification is mandatory and cannot be disabled.
 
 ## Runtime values and secrets
 
